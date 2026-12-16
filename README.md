@@ -9,10 +9,10 @@ Each has a case-study page at `#/projects/<slug>`:
 
 | Project | URL |
 |---|---|
-| GeneTraceAI Cell Line Finder: LLM Agent for Cancer Research (AstraZeneca-affiliated) | `#/projects/genetraceai-cell-line-finder` |
-| GTAI Graph PoC: Cancer Cell-Line Omics Graph | `#/projects/gtai-graph-poc` |
-| AgenticFriend: Real-Time Voice AI Agent | `#/projects/agenticfriend-voice-agent` |
-| MCP Search Agent: Open-Weight LLM with Web Search and a GraphQL Data Layer | `#/projects/mcp-search-agent` |
+| AI assistant for cancer-research data (AstraZeneca-affiliated MSc dissertation) | `#/projects/genetraceai-cell-line-finder` |
+| Fine-tuning Llama 3.1 8B for maths on a free GPU | `#/projects/llama-maths-fine-tuning` |
+| Cancer cell-line graph from 14 public datasets | `#/projects/gtai-graph-poc` |
+| AI search agent on a local model (proof of concept) | `#/projects/mcp-search-agent` |
 
 The remaining projects appear as a text list on `#/projects`.
 

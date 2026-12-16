@@ -2,7 +2,7 @@ import type { PortfolioData } from '../types';
 import profileImage from "./Thiruvel_Portfolio.jpg";
 
 // ─────────────────────────────────────────────────────────────────────────────
-// PORTFOLIO DATA (updated 2026-10-03)
+// PORTFOLIO DATA (updated 2026-12-16)
 // Target: Data Scientist / AI Engineer, UK (Technology | Healthcare/Life Sciences | Finance)
 // Rule for this file: every line must be something you can defend in an interview.
 // Lines tagged "CONFIRM" carry a claim that could not be checked against your
@@ -17,15 +17,17 @@ export const initialData: PortfolioData = {
   // ───────────────────────────────────────────────
   profile: {
     name: "Thiruvel Andagurunathan Pandian",
-    title: "Data Scientist | AI Engineer | ML Systems Builder",
+    title: "Data Scientist | AI Engineer",
     location: "Bristol, United Kingdom",
     email: "apthiruvel@gmail.com",
-    tagline: "I'm a Data Scientist who builds systems that turn complex data into real decisions.",
-    status: "Open to data science roles across the UK.",
+    tagline: "I test AI before people rely on it.",
+    status: "Open to Data Scientist, AI Engineer and Machine Learning Engineer roles anywhere in the UK.",
     about: [
-      "I've completed my MSc in Data Science at the University of Bristol, and I have over a year of hands-on experience building and deploying machine learning and LLM systems.",
-      "My work spans agentic AI and applied deep learning: tool-calling agents with LangChain, LangGraph, Google ADK and MCP, real-time voice pipelines, graph-based analysis of multi-omics data, and sequence models for temporal forecasting. I work across the stack, from PyTorch and TensorFlow to FastAPI, Docker, PostgreSQL and AWS, and I've contributed to LoRA fine-tuning of an open-weight LLM.",
-      "I've gone deep in healthcare AI and financial data, and each domain has sharpened the toolkit further. I'm energised by unfamiliar problem spaces (new data, new modality, new constraint) and I'm looking for a role where I can keep pushing that depth into new territory."
+      "I'm a data scientist in Bristol. I build machine learning and generative AI systems in Python and SQL, then look for where they break, so teams know what they can trust.",
+      "In a four-person, AstraZeneca-affiliated MSc dissertation team, I built an AI assistant for cancer-research data that checks gene names against official databases, and tested it with 67 automated tests. At 180 Degrees Consulting, I led the design in a five-person team, and the client's server is now in live use.",
+      "I also fine-tuned Llama 3.1 8B on a free GPU, raising correct maths answers from 16.2% to 27.3% on 99 unseen problems, and placed 3rd with my team at the Lloyds Banking Group Datathon.",
+      "I care about honest results, systems that stay safe when something fails, and the simplest solution that solves the problem. I once advised a client against using a forecaster I had built, because it gave too many false signals on live prices.",
+      "I have an MSc in Data Science (Merit) from the University of Bristol and a first-class engineering degree. If you need to know whether your AI works, message me."
     ],
     imageUrl: profileImage,
     links: [
@@ -39,69 +41,68 @@ export const initialData: PortfolioData = {
   // ───────────────────────────────────────────────
   experience: [
     {
-      // CONFIRM: LinkedIn shows "Present"; your CV shows Sep 2026. Use whichever a reference check would confirm.
-      role: "Data Scientist",
-      company: "AstraZeneca · GeneTraceAI, University of Bristol",
+      role: "Data Scientist, MSc Dissertation Project (AstraZeneca-affiliated)",
+      company: "University of Bristol",
       period: "May 2026 - Sep 2026",
       location: "Bristol, United Kingdom",
       description: [
-        "Built a tool-calling LLM agent (LangChain, Claude Haiku 4.5 on AWS Bedrock) for a multi-omics cancer research platform, with three tools for gene alias resolution, scoring-methodology explanation and dataset provenance.",
-        "Designed a deterministic hallucination-guard architecture and fail-safe data resolution: live Ensembl/HGNC APIs behind circuit breakers, with a local 19,213-gene parquet fallback.",
-        "Deployed the agent as a Docker container on AWS Lambda (Lambda Web Adapter) with ECR image pipelines and IAM execution roles; ran AWS account governance (root-user isolation, IAM groups, least-privilege policies).",
-        "Wrote a three-tier test framework (tool-level, API/integration, live agent; ~65 tests across 8 files) and used it to validate the migration from Groq to AWS Bedrock after a rate-limit evaluation.",
-        "Surveyed 14 heterogeneous source datasets (gene expression, gene properties, nomenclature), owned the identity-spine datasets (sample_info, Cellosaurus, DepMap) and set metadata boundaries for downstream modelling.",
-        "Integrated the agent into a React front end with real-time gene alias enrichment and an animated methodology sidebar."
+        "Built and tested a generative AI assistant for cancer-research data in a four-person MSc dissertation team, checked by 67 automated tests at three levels.",
+        "Built the assistant so researchers could check its answers: it looks up gene names in official databases and falls back to a local list of 19,213 genes if they go down (LangChain, AWS Bedrock).",
+        "LLM evaluation: tested everything from single tools to the live assistant, and fixed failures layer by layer (pytest).",
+        "Analysed and combined 14 research datasets so the assistant used only trusted data (Python, pandas).",
+        "Moved it to a new AI provider after hitting rate limits, then reran the tests to confirm it still behaved.",
+        "Deployed it on AWS Lambda in Docker, with each team member given only the access they needed."
       ]
     },
     {
-      // CONFIRM: start month. Your CV says Sep 2025; other notes say Oct 2025. Match your 180DC certificate.
-      role: "Data Consultant",
+      role: "Data Scientist (internship)",
       company: "180 Degrees Consulting Bristol",
       period: "Sep 2025 - Dec 2025",
       location: "Bristol, United Kingdom",
       description: [
-        "Proposed an MCP-based architecture for an AI-driven dashboard product for a Madrid-based start-up client, turning loosely defined requirements into a working design.",
-        "Built the proof of concept in Python (FastMCP, Ollama gpt-oss:20b, Tavily, Exograph GraphQL, PostgreSQL, GitHub Actions CI) and presented it in a live stakeholder demo; the engagement received a 5-star commendation from senior leadership.",
-        "The approved design shipped as a TypeScript/Node.js MCP server (MCP SDK) with OpenAI-based query generation over a Convex database and dashboards built in AWS QuickSight; contributed to the client's production repository, where it is in live day-to-day use."
+        "Led the design in a five-person team that turned a Madrid start-up's loose idea into a working AI prototype in three months. Senior leadership rated it 5 stars, and the client's server is now in live use.",
+        "Designed how a question becomes an answer: one AI model writes the database query and a second runs the statistics before the result returns (MCP, GraphQL).",
+        "Built the Python prototype on an open-weight model and demoed it live to the client's stakeholders (Ollama, PostgreSQL).",
+        "Worked with the client's engineers to put it into everyday use, with unit tests, and reviewed code changes with their CTO (TypeScript, OpenAI).",
+        "Received a written recommendation from the client's founder, who called the server \"stable, production-ready\"."
       ]
     },
     {
-      role: "AI/ML Engineer (Freelance)",
+      role: "AI Engineer (freelance)",
       company: "Self-employed",
       period: "Jan 2025 - Aug 2025",
       location: "Chennai, India",
       description: [
-        "Built reproducible scikit-learn pipelines (preprocessing, feature engineering, cross-validation, hyperparameter tuning) for classification and regression tasks.",
-        "Built LSTM, bidirectional RNN and CNN models in TensorFlow/Keras and deployed models as FastAPI REST services in Docker.",
-        // CONFIRM: this RAG system is on file as yours, but not definitely from the freelance period.
-        "Built a RAG and agentic retrieval system (Claude API, LangChain, ChromaDB) served through FastAPI on GCP Cloud Run.",
-        "Built NLP and agentic workflows with Hugging Face Transformers, local LLMs via Ollama, and LangChain/LangGraph.",
-        "Contributed to a team LoRA fine-tune of a Llama base model for a maths-focused task."
+        "Built machine learning and generative AI tools for a private client, and advised against the one that was not good enough. They include a private assistant that reads his income, spending, loans and investments and suggests next steps.",
+        "Built repeatable predictive modelling pipelines that create features, compare models and tune the best one (scikit-learn).",
+        "Built a proof-of-concept Bitcoin forecaster that did well on past data but gave too many false signals on live prices, so I advised against using it (TensorFlow).",
+        "Built chat and document-search (RAG) tools, packaged with Docker for his private use (LangChain, Ollama).",
+        "Served models as web APIs and contributed to a team fine-tune of a Llama model (FastAPI, Docker)."
       ]
     },
     {
-      // CONFIRM: dates. Your earlier portfolio said Jun 2023 - Oct 2024; your CVs and profile say Jul 2023 - Sep 2024.
-      // Removed: the "offline-first persistence (ISAR)" bullet. ISAR is a Flutter/Dart database and conflicts with
-      // the native SwiftUI/UIKit stack on file. Restore it only if you actually used it here.
       role: "Software Development Engineer",
       company: "Avasoft",
-      period: "Jul 2023 - Sep 2024",
+      period: "Jun 2023 - Sep 2024",
       location: "Chennai, India",
       description: [
-        "Integrated Twelve Data (real-time stock market feeds) and Plaid (bank-account linkage, transaction imports) into an iOS FinTech app.",
-        "Secured the app with SSL pinning and AWS Cognito sign-in with single sign-on (SSO) for financial data.",
-        "Delivered 10 reusable SwiftUI/UIKit component templates that measurably accelerated team velocity across concurrent releases."
+        "Helped ship the first release of a finance app built for a company's 10,000+ employees, and built its live stock-price and bank-account data integrations (Twelve Data, Plaid).",
+        "Connected market feeds and bank transactions to a backend of 200+ API endpoints hosted on AWS.",
+        "Protected users' financial data with secure sign-in and connection checks (AWS Cognito, SSL pinning).",
+        "Built 10 reusable components the team shared across releases.",
+        "Tools: Swift, SwiftUI, Flutter, REST APIs, AWS."
       ]
     },
     {
       role: "Software Development Engineer Trainee",
       company: "Avasoft",
-      period: "Jan 2023 - Jun 2023",
+      period: "Jan 2023 - May 2023",
       location: "Chennai, India",
       description: [
-        "Designed Core Data schemas for user profiles, transaction histories and event bookings, with CRUD operations and session-state management.",
-        "Built a JavaScript web-scraping pipeline that automated a manual data-collection process and surfaced market-trend signals used for pricing decisions.",
-        "Built e-commerce and ticketing UIs in Swift/SwiftUI with product search, cart logic, order tracking and booking management."
+        "Replaced a manual data-collection job with an automated web scraper that gave the team market trends for pricing decisions.",
+        "Modelled user-profile, transaction and booking data for mobile apps.",
+        "Built e-commerce and ticketing screens with search, basket and order tracking.",
+        "Tools: JavaScript, Swift, SwiftUI, Core Data."
       ]
     }
   ],
@@ -114,14 +115,13 @@ export const initialData: PortfolioData = {
       degree: "MSc Data Science",
       institution: "University of Bristol",
       period: "Sep 2025 - Sep 2026",
-      details: "Completed. Modules: Large-Scale Data Engineering, Statistical Computing & Empirical Methods, AI & Text Analytics, Data Science Methods & Practices, Visual Analytics; Technology, Innovation, Business & Society. Dissertation: GeneTraceAI Cell Line Finder, an LLM agent for an AstraZeneca-affiliated multi-omics cancer research platform."
+      details: "Merit, awarded 18 November 2026. Dissertation: a generative AI assistant for cancer-research data, AstraZeneca-affiliated, in a team of four. Units: AI and Text Analytics; Data Science Methods and Practice; Statistical Computing and Empirical Methods; Large-Scale Data Engineering; Visual Analytics; Technology, Innovation, Business and Society. Member of the Bristol Data Science & AI Society."
     },
     {
-      // CONFIRM: the 91%, CGPA 9.07 and the publication are not in my records. Add the paper's venue or DOI if you keep it.
       degree: "B.E. Electrical & Electronics Engineering",
       institution: "St. Joseph's College of Engineering",
-      period: "Sep 2019 - Apr 2023",
-      details: "First Class with Distinction | 91% | CGPA 9.07. Peer-reviewed publication: power system optimisation using the Firefly Algorithm."
+      period: "Aug 2019 - May 2023",
+      details: "First Class with Distinction (91%). Publication: \"Modern Power System Operations in Effective Transmission Congestion Management via Optimal DG Capacity Using Firefly Algorithms\", ICEES 2023. IEEE volunteering and leadership, and volunteer work as Graphic Designer and Technical Specialist (2020 to 2023)."
     },
     {
       degree: "Higher Secondary",
@@ -141,6 +141,7 @@ export const initialData: PortfolioData = {
   // CERTIFICATIONS & AWARDS
   // ───────────────────────────────────────────────
   certifications: [
+    { name: "3rd place, Lloyds Banking Group Datathon (team)", issuer: "Lloyds Banking Group", date: "Mar 2026" },
     { name: "Model Context Protocol: Introductory and Advanced certifications", issuer: "Anthropic", date: "Jun 2026" },
     { name: "AWS Academy Cloud Foundations", issuer: "Amazon Web Services (AWS Academy)", date: "Nov 2025" },
     { name: "Data Science Consultant Certificate", issuer: "180 Degrees Consulting Bristol", date: "Dec 2025" },
@@ -149,32 +150,19 @@ export const initialData: PortfolioData = {
 
   // ───────────────────────────────────────────────
   // SKILLS (most relevant first)
-  // Removed: "Graph Neural Networks" (no GNN has been trained; the GAT work is a design only),
-  // "Prompt Engineering" (now "Prompt design").
   // ───────────────────────────────────────────────
   skills: {
-    "Languages & Machine Learning": [
-      "Python", "SQL", "R", "TypeScript", "JavaScript", "Swift",
-      "PyTorch", "TensorFlow / Keras", "Scikit-learn", "XGBoost", "Random Forest", "Isolation Forest", "LSTM", "RAPIDS cuML",
-      "Hypothesis Testing", "ANOVA", "Bootstrap", "PCA", "Time-Series Forecasting"
+    "Machine learning and statistics": [
+      "Python", "SQL", "R", "scikit-learn", "XGBoost", "Random Forest", "Isolation Forest", "PyTorch", "TensorFlow / Keras", "LSTM", "Time-series forecasting", "Hypothesis testing", "ANOVA", "Bootstrap", "PCA"
     ],
-    "LLMs & Agents": [
-      "LangChain", "LangGraph", "Google ADK", "MCP (FastMCP, MCP SDK)", "AWS Bedrock", "Claude API", "OpenAI API",
-      "Gemini (LiteLLM)", "Hugging Face Transformers", "Ollama", "RAG", "ChromaDB", "Tool Calling", "LoRA Fine-Tuning",
-      "LLM Evaluation", "Prompt Design"
+    "Generative AI and LLMs": [
+      "LLM evaluation", "RAG", "AI agents", "LangChain", "LangGraph", "MCP", "Google ADK", "Claude (AWS Bedrock)", "OpenAI API", "Gemini (LiteLLM)", "Ollama", "Hugging Face Transformers", "LoRA and QLoRA fine-tuning", "Prompt design"
     ],
-    "Data & Visualisation": [
-      "Pandas", "NumPy", "SciPy", "NLTK", "networkx", "Leiden Clustering", "tidyverse", "tidymodels", "PostgreSQL",
-      "Databricks / PySpark (coursework)",
-      "Matplotlib", "Seaborn", "ggplot2", "Tableau", "Streamlit",
-      "Jupyter Notebook", "Google Colab", "Google AI Studio", "Kaggle"
+    "Data and NLP": [
+      "Pandas", "NumPy", "SciPy", "NLP", "NLTK", "networkx", "Leiden clustering", "PostgreSQL", "MongoDB", "ChromaDB", "tidyverse", "tidymodels", "Databricks / PySpark (coursework)", "Tableau", "Matplotlib", "Seaborn", "ggplot2"
     ],
-    "Cloud, MLOps & Engineering": [
-      "AWS (Lambda, ECR, IAM, S3, SQS, DynamoDB, EC2)", "GCP Cloud Run", "Docker", "GitHub Actions", "pytest", "MLflow",
-      "FastAPI", "REST APIs", "WebSockets", "TensorFlow Serving", "Git",
-      "React", "Node.js", "SwiftUI / UIKit", "Core Data",
-      // CONFIRM: not in my records. Keep only if you can talk through a real use.
-      "MongoDB", "Flutter", "Dart"
+    "Cloud and MLOps": [
+      "AWS (Lambda, ECR, IAM, S3, SQS, DynamoDB, EC2)", "Docker", "FastAPI", "REST APIs", "WebSockets", "MLflow", "TensorFlow Serving", "GitHub Actions", "pytest", "Git"
     ]
   },
 
@@ -184,16 +172,16 @@ export const initialData: PortfolioData = {
   projects: [
     {
       slug: "genetraceai-cell-line-finder",
-      name: "GeneTraceAI Cell Line Finder: LLM Agent for Cancer Research (AstraZeneca-affiliated)",
-      description: "Tool-calling LLM agent for a multi-omics cancer research platform, built as an AstraZeneca-affiliated MSc dissertation. It answers researchers' questions about genes and cell lines through three tools, with deterministic guards so it cannot invent gene names or data sources, and runs serverless on AWS.",
+      name: "AI assistant for cancer-research data (AstraZeneca-affiliated MSc dissertation)",
+      description: "A generative AI assistant built in a four-person MSc dissertation team. It answers questions about genes and cell lines, checks gene names against official databases, and keeps working when those databases go down.",
       featured: true,
       caseStudy: {
         // Every field below is lifted from this project's description/features and the AstraZeneca experience entry.
         problem: "Researchers on a multi-omics cancer research platform need answers about genes and cell lines, and the agent must not invent gene names or data sources.",
-        approach: "A tool-calling LLM agent (LangChain, Claude Haiku 4.5 on AWS Bedrock) with three tools: gene alias resolution, scoring-methodology explanation and dataset provenance, behind a deterministic hallucination-guard layer.",
+        approach: "Built by a four-person MSc dissertation team: a tool-calling LLM agent (LangChain, Claude Haiku 4.5 on AWS Bedrock) with three tools: gene alias resolution, scoring-methodology explanation and dataset provenance, behind a deterministic hallucination-guard layer.",
         decisions: [
           "Fail-safe data resolution: live Ensembl/HGNC APIs with circuit breakers and a local 19,213-gene parquet fallback.",
-          "Three-tier test suite (tool, API/integration, live agent; ~65 tests across 8 files) used to validate the move from Groq to AWS Bedrock after a rate-limit evaluation.",
+          "Three-tier test suite (tool, API/integration, live agent; 67 automated tests) used to validate the move from Groq to AWS Bedrock after a rate-limit evaluation.",
           "Docker container on AWS Lambda (Lambda Web Adapter) with ECR image pipelines and least-privilege IAM."
         ],
         result: "Deployed serverless on AWS and integrated into a React front end with real-time gene alias enrichment and an animated methodology sidebar.",
@@ -205,15 +193,40 @@ export const initialData: PortfolioData = {
       features: [
         "Three tools (gene alias resolution, scoring-methodology explanation, dataset provenance) behind a deterministic hallucination-guard layer.",
         "Fail-safe data resolution: live Ensembl/HGNC APIs with circuit breakers and a local 19,213-gene parquet fallback.",
-        "Three-tier test suite (tool, API/integration, live agent; ~65 tests across 8 files) used to validate the move from Groq to AWS Bedrock after a rate-limit evaluation.",
+        "Three-tier test suite (tool, API/integration, live agent; 67 automated tests) used to validate the move from Groq to AWS Bedrock after a rate-limit evaluation.",
         "Docker container on AWS Lambda (Lambda Web Adapter) with ECR image pipelines and least-privilege IAM; React front end with real-time gene alias enrichment."
       ],
       // CONFIRM: no public repo link. Add one if the GeneTraceAI repository is public.
     },
     {
+      slug: "llama-maths-fine-tuning",
+      name: "Fine-tuning Llama 3.1 8B for maths on a free GPU",
+      description: "Raised correct maths answers from 16.2% to 27.3% on 99 unseen problems, training only 0.52% of the model, and showed where the gain really came from.",
+      featured: true,
+      caseStudy: {
+        problem: "Most fine-tuning guides assume an expensive GPU. I wanted to know what fine-tuning can change in an 8-billion-parameter model on a free one with about 15 GB of memory.",
+        approach: "Fine-tuned a 4-bit version of Llama 3.1 8B with QLoRA on a free Colab T4, then compared it with the original model on maths problems kept out of training.",
+        decisions: [
+          "Checked all 859,494 rows of the dataset and found 44,369 excess duplicates.",
+          "Kept every test problem out of the training data.",
+          "Limited both models to the same answer length, so the comparison was fair."
+        ],
+        result: "Correct answers rose from 16.2% to 27.3%, and finished answers from 32% to 52%. Accuracy on finished answers barely moved (50% to 52%), so most of the gain came from finishing answers, not from better reasoning.",
+        improve: "The test was small (99 problems, one run). Next I would run a significance test, allow longer answers, and train on the cleaned data.",
+        links: { repo: "https://github.com/Thiruvel-AP/llama3-8b-qlora-math-t4" }
+      },
+      technologies: ["Python", "PyTorch", "Hugging Face", "QLoRA", "Unsloth", "TRL", "scikit-learn"],
+      features: [
+        "Trained 0.52% of the model's parameters.",
+        "Checked 859,494 rows before training.",
+        "Reported the limits openly, including that the numeric error got worse."
+      ],
+      link: "https://github.com/Thiruvel-AP/llama3-8b-qlora-math-t4"
+    },
+    {
       slug: "gtai-graph-poc",
-      name: "GTAI Graph PoC: Cancer Cell-Line Omics Graph",
-      description: "Personal proof of concept that grew out of the MSc group project. It turns public cancer cell-line omics data into one heterogeneous graph, so a gene query returns the cell lines that behave unusually and the cell lines most similar to them.",
+      name: "Cancer cell-line graph from 14 public datasets",
+      description: "Links 1,399 cancer cell lines and 16,385 genes in one graph, so a researcher can search a gene and find cell lines that behave unusually. The models overfit, and I report it openly: 0.807 on training data, 0.545 on unseen data. It grew out of the MSc group project, and I continued it independently on public data.",
       featured: true,
       caseStudy: {
         problem: "Turn public cancer cell-line omics data into one graph, so a gene query returns the cell lines that behave unusually and the cell lines most similar to them.",
@@ -235,10 +248,33 @@ export const initialData: PortfolioData = {
       link: "https://github.com/Thiruvel-AP/GTAI-GraphPOC"
     },
     {
-      slug: "agenticfriend-voice-agent",
-      name: "AgenticFriend: Real-Time Voice AI Agent",
-      description: "Real-time voice assistant with full-duplex speech: a React front end talks over WebSockets to a FastAPI + Google ADK backend that transcribes speech as it streams, runs the agent and speaks the reply, and the user can interrupt it mid-sentence.",
+      slug: "mcp-search-agent",
+      name: "AI search agent on a local model (proof of concept)",
+      description: "A proof of concept for a 180 Degrees Consulting client. An open-weight model running locally searches the web and saves its results to a database. The approach it proved is now in live use in the client's own system.",
       featured: true,
+      caseStudy: {
+        problem: "A 180 Degrees Consulting client needed the MCP approach demonstrated before committing to a full build.",
+        approach: "A FastMCP server and stdio client let a local open-weight model (gpt-oss:20b via Ollama) call web search and store the results through a GraphQL layer on PostgreSQL.",
+        decisions: [
+          "FastMCP server exposes tools; a stdio client drives a local gpt-oss:20b model through Ollama.",
+          "Tavily web-search tool, with results persisted through Exograph GraphQL on PostgreSQL for later querying."
+        ],
+        result: "Used to demonstrate the MCP approach to the client; the client design it proved later shipped in TypeScript/Node.js.",
+        links: { repo: "https://github.com/Thiruvel-AP/mcp_searchagent" }
+      },
+      technologies: ["Python", "FastMCP", "MCP", "Ollama", "gpt-oss:20b", "Tavily", "Exograph (GraphQL)", "PostgreSQL", "GitHub Actions"],
+      features: [
+        "FastMCP server exposes tools; a stdio client drives a local gpt-oss:20b model through Ollama.",
+        "Tavily web-search tool, with results persisted through Exograph GraphQL on PostgreSQL for later querying.",
+        "Used to demonstrate the MCP approach to the client before the client's own build."
+      ],
+      link: "https://github.com/Thiruvel-AP/mcp_searchagent"
+    },
+    {
+      slug: "agenticfriend-voice-agent",
+      name: "Real-time voice assistant (proof of concept)",
+      description: "A voice assistant you can interrupt mid-sentence, running its own speech models on a GPU to cut waiting time.",
+      featured: false,
       caseStudy: {
         problem: "A voice assistant with full-duplex speech, where the user can interrupt the agent mid-sentence.",
         approach: "A React front end talks over WebSockets to a FastAPI + Google ADK backend that transcribes speech as it streams, runs the agent and speaks the reply.",
@@ -263,29 +299,45 @@ export const initialData: PortfolioData = {
       link: "https://github.com/Thiruvel-AP/adk_multi-agent"
     },
     {
-      slug: "mcp-search-agent",
-      name: "MCP Search Agent: Open-Weight LLM with Web Search and a GraphQL Data Layer",
-      description: "Proof of concept for a 180 Degrees Consulting client: a FastMCP server and stdio client let a local open-weight model (gpt-oss:20b via Ollama) call web search and store the results through a GraphQL layer on PostgreSQL. The client design it proved later shipped in TypeScript/Node.js.",
-      featured: true,
-      caseStudy: {
-        problem: "A 180 Degrees Consulting client needed the MCP approach demonstrated before committing to a production build.",
-        approach: "A FastMCP server and stdio client let a local open-weight model (gpt-oss:20b via Ollama) call web search and store the results through a GraphQL layer on PostgreSQL.",
-        decisions: [
-          "FastMCP server exposes tools; a stdio client drives a local gpt-oss:20b model through Ollama.",
-          "Tavily web-search tool, with results persisted through Exograph GraphQL on PostgreSQL for later querying.",
-          "GitHub Actions CI across Python 3.9 to 3.11."
-        ],
-        result: "Used to demonstrate the MCP approach to the client; the client design it proved later shipped in TypeScript/Node.js.",
-        links: { repo: "https://github.com/Thiruvel-AP/mcp_searchagent" }
-      },
-      technologies: ["Python", "FastMCP", "MCP", "Ollama", "gpt-oss:20b", "Tavily", "Exograph (GraphQL)", "PostgreSQL", "GitHub Actions"],
+      slug: "airline-feedback-nlp",
+      name: "Airline support-ticket text analytics (MSc team of five)",
+      description: "Five-person MSc project (AI & Text Analytics) on an airline customer-support ticket dataset. My parts: EDA, the preprocessing pipeline, and the clustering pipeline across four text representations. The tickets would not group by topic because the wording was too similar, but could be classified well with supervised models. The team project was graded 79/100.",
+      featured: false,
+      technologies: ["Python", "Scikit-learn", "NLTK", "gensim", "sentence-transformers (SBERT)", "BERTopic", "Matplotlib"],
       features: [
-        "FastMCP server exposes tools; a stdio client drives a local gpt-oss:20b model through Ollama.",
-        "Tavily web-search tool, with results persisted through Exograph GraphQL on PostgreSQL for later querying.",
-        "GitHub Actions CI across Python 3.9 to 3.11.",
-        "Used to demonstrate the MCP approach to the client before the production build."
+        "Preprocessing pipeline: lowercasing, contraction expansion, entity placeholder substitution, regex noise removal, tokenisation, stopword removal and lemmatisation.",
+        "Clustering with K-Means, HAC and DBSCAN across BoW, TF-IDF, Skip-gram and SBERT, visualised with PCA.",
+        "Traced weak clusters (silhouette below 0.30; 600+ DBSCAN clusters) to repeated template wording in the tickets, which collapsed the embeddings into one dense region.",
+        "Set up the team's GitHub branch-and-PR workflow and Trello board; worked with the team on the LDA and BERTopic topic models."
       ],
-      link: "https://github.com/Thiruvel-AP/mcp_searchagent"
+      link: "https://github.com/Thiruvel-AP/TextAnalytics"
+    },
+    {
+      // CONFIRM: your old text said random grid search + ROC-AUC; the repo README says Bayesian search + MCC. The README version is used.
+      slug: "banking-churn-prediction",
+      name: "Banking Customer Churn Prediction (R, tidymodels)",
+      description: "Predicts which bank customers are likely to leave. Tuned in two rounds and scored with a measure that is fair when few customers leave.",
+      featured: false,
+      technologies: ["R", "tidyverse", "tidymodels", "recipes", "parsnip", "XGBoost", "SMOTE", "DataExplorer"],
+      features: [
+        "EDA with DataExplorer across tenure, balance, product usage and activity features.",
+        "SMOTE inside the recipe, so oversampling never leaks into validation folds.",
+        "XGBoost tuned with a two-stage Bayesian hyperparameter search.",
+        "Evaluated with the Matthews correlation coefficient (MCC), which stays honest under class imbalance."
+      ],
+      link: "https://github.com/Thiruvel-AP/Banking-Customer-Churn-Prediction"
+    },
+    {
+      slug: "lloyds-banking-datathon",
+      name: "Lloyds Banking Group Datathon: 3rd Place",
+      description: "Datathon run by Lloyds Banking Group, where my team finished 3rd. The task was to spot rare suspicious transactions, about 1 in 200.",
+      featured: false,
+      technologies: ["Python", "Isolation Forest", "Ensemble Classifiers", "MLflow"],
+      features: [
+        "Anomaly detection on rare suspicious transactions (about 1 in 200), using Isolation Forest and ensemble classifiers.",
+        "Experiments tracked in MLflow for comparable, repeatable runs.",
+        "Placed 3rd as a team."
+      ],
     },
     {
       slug: "coverfit-insurance-benchmarking",
@@ -299,66 +351,12 @@ export const initialData: PortfolioData = {
         "Typed Pydantic schemas and pytest coverage on a FastAPI service.",
         "Dataset kept private under the event's data-sharing terms."
       ],
-      link: "https://github.com/Thiruvel-AP/AIHackathon-Phoenix",
-      // CONFIRM: github.com/Thiruvel-AP/AIHackathon-Phoenix is not publicly reachable. Make it public or leave the link off.
-    },
-    {
-      slug: "lloyds-banking-datathon",
-      name: "Lloyd's Banking Group Datathon: 3rd Place",
-      description: "Datathon run by Lloyd's Banking Group, finishing 3rd. The task was anomaly detection on heavily imbalanced financial data.",
-      featured: false,
-      technologies: ["Python", "Isolation Forest", "Ensemble Classifiers", "MLflow"],
-      features: [
-        "Anomaly detection on data with a 200:1 class imbalance, using Isolation Forest and ensemble classifiers.",
-        "Experiments tracked in MLflow for comparable, repeatable runs.",
-        "Placed 3rd."
-      ],
-    },
-    {
-      slug: "astrofreud-interview-agent",
-      name: "AstroFreud: LangGraph Psychological Interview Agent",
-      description: "LangGraph agent that runs a structured 14-node psychological interview on a local Llama 3 model, verifies the user's identity by face before a session, scores answers on five psycholinguistic dimensions and sends an alert email when a response is flagged as an emergency.",
-      featured: false,
-      technologies: ["Python", "LangGraph", "LangChain", "Ollama (Llama 3)", "FastAPI", "React", "DeepFace (Facenet512)", "Docker"],
-      features: [
-        "14-node LangGraph pipeline managing interview phases and state.",
-        "Face verification with DeepFace (Facenet512) before a session starts.",
-        "Psycholinguistic scoring across five dimensions, with emergency email alerting.",
-        "FastAPI backend and React front end; the LLM runs locally through Ollama."
-      ],
-      link: "https://github.com/Thiruvel-AP/AstroFreud"
-    },
-    {
-      slug: "airline-feedback-nlp",
-      name: "Mining Insights from Customer Feedback: NLP Pipeline (MSc Team Project)",
-      description: "Five-person MSc project (AI & Text Analytics) on an airline customer-support ticket dataset. My parts: EDA, the preprocessing pipeline, and the clustering pipeline across four text representations.",
-      featured: false,
-      technologies: ["Python", "Scikit-learn", "NLTK", "gensim", "sentence-transformers (SBERT)", "BERTopic", "Matplotlib"],
-      features: [
-        "Preprocessing pipeline: lowercasing, contraction expansion, entity placeholder substitution, regex noise removal, tokenisation, stopword removal and lemmatisation.",
-        "Clustering with K-Means, HAC and DBSCAN across BoW, TF-IDF, Skip-gram and SBERT, visualised with PCA.",
-        "Traced weak clusters (silhouette below 0.30; 600+ DBSCAN clusters) to repeated template wording in the tickets, which collapsed the embeddings into one dense region.",
-        "Set up the team's GitHub branch-and-PR workflow and Trello board; worked with the team on the LDA and BERTopic topic models."
-      ],
-      link: "https://github.com/Thiruvel-AP/TextAnalytics"
-    },
-    {
-      slug: "aws-data-pipelines",
-      name: "Cloud Data Pipelines on AWS (MSc Large-Scale Data Engineering)",
-      description: "Two AWS architectures built for MSc coursework: a serverless image-processing service and an auto-scaling word-frequency pipeline, with the second benchmarked across instance configurations.",
-      featured: false,
-      technologies: ["AWS Lambda", "EC2", "S3", "SQS", "SNS", "DynamoDB", "CloudWatch", "Auto Scaling", "IAM", "Python"],
-      features: [
-        "\"ART AI\" image pipeline: Route 53, CloudFront, ALB, Lambda, EC2 with Triton GPU inference, ECR, S3/Glacier, SQS, SNS, DynamoDB, KMS and IAM.",
-        "Word-frequency pipeline: EC2 workers fed by SQS, results in S3 and DynamoDB, scaled by an Auto Scaling group on CloudWatch queue alarms.",
-        "Benchmarks: one t2.micro and four t3.micro both finished in 8 minutes; five t2.nano took 14 to 15 minutes."
-      ],
     },
     {
       // Removed ">80% directional accuracy": not in my records. Re-add with the evaluation output if you have it.
       slug: "bitcoin-ohlcv-forecasting",
       name: "Bitcoin OHLCV Forecasting: Time-Series Deep Learning",
-      description: "LSTM pipeline forecasting multivariate Bitcoin Open/High/Low/Close/Volume values, tuned with time-series-aware validation and served through TensorFlow Serving.",
+      description: "Not for trading. On live prices this model gave too many false signals, so I advised against using it. It stays here as a learning project. LSTM pipeline forecasting multivariate Bitcoin Open/High/Low/Close/Volume values, tuned with time-series-aware validation and served through TensorFlow Serving.",
       featured: false,
       technologies: ["Python", "TensorFlow (GPU)", "Pandas", "NumPy", "Docker", "YFinance", "TensorFlow Serving"],
       features: [
@@ -370,23 +368,32 @@ export const initialData: PortfolioData = {
       link: "https://github.com/Thiruvel-AP/BitcoinForecasting"
     },
     {
-      // CONFIRM: your old text said random grid search + ROC-AUC; the repo README says Bayesian search + MCC. The README version is used.
-      slug: "banking-churn-prediction",
-      name: "Banking Customer Churn Prediction (R, tidymodels)",
-      description: "Reproducible churn classifier in R on a 10,000-customer retail banking dataset, built with tidymodels so preprocessing, resampling and tuning stay in one leak-free workflow.",
+      slug: "astrofreud-interview-agent",
+      name: "AstroFreud: LangGraph Psychological Interview Agent",
+      description: "A team project: a LangGraph agent that runs a structured 14-node psychological interview on a local Llama 3 model, verifies the user's identity by face before a session, scores answers on five psycholinguistic dimensions and sends an alert email when a response is flagged as an emergency.",
       featured: false,
-      technologies: ["R", "tidyverse", "tidymodels", "recipes", "parsnip", "XGBoost", "SMOTE", "DataExplorer"],
+      technologies: ["Python", "LangGraph", "LangChain", "Ollama (Llama 3)", "FastAPI", "React", "DeepFace (Facenet512)", "Docker"],
       features: [
-        "EDA with DataExplorer across tenure, balance, product usage and activity features.",
-        "SMOTE inside the recipe, so oversampling never leaks into validation folds.",
-        "XGBoost tuned with a two-stage Bayesian hyperparameter search.",
-        "Evaluated with the Matthews correlation coefficient (MCC), which stays honest under class imbalance."
+        "14-node LangGraph pipeline managing interview phases and state.",
+        "Face verification with DeepFace (Facenet512) before a session starts.",
+        "Psycholinguistic scoring across five dimensions, with emergency email alerting.",
+        "FastAPI backend and React front end; the LLM runs locally through Ollama."
       ],
-      link: "https://github.com/Thiruvel-AP/Banking-Customer-Churn-Prediction"
+      link: "https://github.com/Thiruvel-AP/AstroFreud"
     },
     {
-      // Relabelled: this is a written design with a diagram, not implemented code or trained research.
-      // CONFIRM: github.com/Thiruvel-AP/Multi-Omics-research-GAT is not publicly reachable, so no link is set.
+      slug: "aws-data-pipelines",
+      name: "Cloud Data Pipelines on AWS (MSc Large-Scale Data Engineering)",
+      description: "MSc coursework on AWS: a serverless image-processing service, which was designed only, and an auto-scaling word-frequency pipeline, which was built and benchmarked across instance configurations.",
+      featured: false,
+      technologies: ["AWS Lambda", "EC2", "S3", "SQS", "SNS", "DynamoDB", "CloudWatch", "Auto Scaling", "IAM", "Python"],
+      features: [
+        "\"ART AI\" image pipeline (design only): Route 53, CloudFront, ALB, Lambda, EC2 with Triton GPU inference, ECR, S3/Glacier, SQS, SNS, DynamoDB, KMS and IAM.",
+        "Word-frequency pipeline: EC2 workers fed by SQS, results in S3 and DynamoDB, scaled by an Auto Scaling group on CloudWatch queue alarms.",
+        "Benchmarks: one t2.micro and four t3.micro both finished in 8 minutes; five t2.nano took 14 to 15 minutes."
+      ],
+    },
+    {
       slug: "multi-omics-gat-design",
       name: "Multi-Omics Graph Attention Network: Design Proposal (MSc Coursework)",
       description: "Design proposal for a graph attention network that integrates mRNA expression, DNA methylation and copy-number data for cancer classification. It is a written design with an architecture diagram; it has not been implemented or trained.",
@@ -398,7 +405,6 @@ export const initialData: PortfolioData = {
         "Preprocessing specified per modality: ANOVA F-statistic feature selection and z-score normalisation.",
         "Grounded in a literature review covering MOGONET, deepCDG, MOFA+ and GNNRAI."
       ],
-      link:"https://github.com/Thiruvel-AP/Multi-Omics-research-GAT",
     },
     {
       slug: "griddqn",
@@ -427,7 +433,6 @@ export const initialData: PortfolioData = {
       link: "https://github.com/Thiruvel-AP/Pokemon_Classification"
     },
     {
-      // CONFIRM: "180+ countries" is not in my records.
       slug: "stack-overflow-survey",
       name: "Stack Overflow Developer Survey: Python Ecosystem Analysis",
       description: "Exploratory analysis of the 2023 Stack Overflow Developer Survey: where Python developers are, which skills they combine, and how technology adoption differs across countries.",
@@ -435,7 +440,7 @@ export const initialData: PortfolioData = {
       technologies: ["Python", "Pandas", "NumPy", "Matplotlib", "Seaborn"],
       features: [
         "Cleaning, aggregation and statistical summaries of the survey data.",
-        "Mapped the global distribution of Python developers across 180+ countries.",
+        "Mapped the global distribution of Python developers.",
         "Identified skill clusters (Python with ML tools vs Python with web tools)."
       ],
       link: "https://github.com/Thiruvel-AP/DS_Project1"

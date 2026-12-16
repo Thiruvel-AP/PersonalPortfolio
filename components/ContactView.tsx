@@ -10,7 +10,7 @@ const ContactView: React.FC<{ profile: Profile }> = ({ profile }) => {
     <div className="animate-fade-in-up max-w-3xl mx-auto text-center">
       <h1 className="text-4xl sm:text-5xl font-bold mb-4 text-gray-900 dark:text-white">Get In Touch</h1>
       <p className="text-gray-700 dark:text-text-secondary mb-10 max-w-2xl mx-auto">
-        I'm always open to discussing new projects, creative ideas, or opportunities to be part of your visions. Feel free to reach out!
+        Hiring for a data science or AI role in the UK, or need to know whether your AI works? Send me a message.
       </p>
       <div className={`${card} p-8 sm:p-12 space-y-8`}>
         <div className="flex flex-col items-center gap-3">
