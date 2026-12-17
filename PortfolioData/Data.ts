@@ -5,8 +5,6 @@ import profileImage from "./Thiruvel_Portfolio.jpg";
 // PORTFOLIO DATA (updated 2026-12-16)
 // Target: Data Scientist / AI Engineer, UK (Technology | Healthcare/Life Sciences | Finance)
 // Rule for this file: every line must be something you can defend in an interview.
-// Lines tagged "CONFIRM" carry a claim that could not be checked against your
-// records. They are kept as you wrote them; confirm or delete each one.
 // ─────────────────────────────────────────────────────────────────────────────
 
 
@@ -187,7 +185,6 @@ export const initialData: PortfolioData = {
         result: "Deployed serverless on AWS and integrated into a React front end with real-time gene alias enrichment and an animated methodology sidebar.",
         // improve: not written yet. Add a string here to show a "What I would improve" section.
         links: {}
-        // CONFIRM: no public repo link. Add links.repo if the GeneTraceAI repository is public.
       },
       technologies: ["Python", "LangChain", "AWS Bedrock (Claude Haiku 4.5)", "AWS Lambda", "Docker", "ECR", "IAM", "React", "pytest"],
       features: [
@@ -196,7 +193,6 @@ export const initialData: PortfolioData = {
         "Three-tier test suite (tool, API/integration, live agent; 67 automated tests) used to validate the move from Groq to AWS Bedrock after a rate-limit evaluation.",
         "Docker container on AWS Lambda (Lambda Web Adapter) with ECR image pipelines and least-privilege IAM; React front end with real-time gene alias enrichment."
       ],
-      // CONFIRM: no public repo link. Add one if the GeneTraceAI repository is public.
     },
     {
       slug: "llama-maths-fine-tuning",
@@ -282,7 +278,6 @@ export const initialData: PortfolioData = {
           "Streaming speech-to-text with faster-whisper and a rolling VAD state machine (partial flush every 2.5 s, final flush on silence or timeout).",
           "Barge-in: AudioWorklet speech-start events interrupt playback so the user can talk over the agent.",
           "Text-to-speech with facebook/mms-tts-eng on CUDA in float16, warmed up at start-up.",
-          // CONFIRM: the multi-agent hierarchy and cross-session memory are not in my records.
           "Google ADK agent layer with intent verification, task decomposition and specialised sub-agents, plus conversation memory across sessions."
         ],
         result: "A real-time voice loop with streaming transcription, an agent reply and spoken output, packaged in an nvidia/cuda Docker image with PyTorch 2.7.",
@@ -293,7 +288,6 @@ export const initialData: PortfolioData = {
         "Streaming speech-to-text with faster-whisper and a rolling VAD state machine (partial flush every 2.5 s, final flush on silence or timeout).",
         "Barge-in: AudioWorklet speech-start events interrupt playback so the user can talk over the agent.",
         "Text-to-speech with facebook/mms-tts-eng on CUDA in float16, warmed up at start-up; packaged in an nvidia/cuda Docker image with PyTorch 2.7.",
-        // CONFIRM: the multi-agent hierarchy and cross-session memory are not in my records.
         "Google ADK agent layer with intent verification, task decomposition and specialised sub-agents, plus conversation memory across sessions."
       ],
       link: "https://github.com/Thiruvel-AP/adk_multi-agent"
@@ -313,7 +307,6 @@ export const initialData: PortfolioData = {
       link: "https://github.com/Thiruvel-AP/TextAnalytics"
     },
     {
-      // CONFIRM: your old text said random grid search + ROC-AUC; the repo README says Bayesian search + MCC. The README version is used.
       slug: "banking-churn-prediction",
       name: "Banking Customer Churn Prediction (R, tidymodels)",
       description: "Predicts which bank customers are likely to leave. Tuned in two rounds and scored with a measure that is fair when few customers leave.",
@@ -353,7 +346,6 @@ export const initialData: PortfolioData = {
       ],
     },
     {
-      // Removed ">80% directional accuracy": not in my records. Re-add with the evaluation output if you have it.
       slug: "bitcoin-ohlcv-forecasting",
       name: "Bitcoin OHLCV Forecasting: Time-Series Deep Learning",
       description: "Not for trading. On live prices this model gave too many false signals, so I advised against using it. It stays here as a learning project. LSTM pipeline forecasting multivariate Bitcoin Open/High/Low/Close/Volume values, tuned with time-series-aware validation and served through TensorFlow Serving.",
@@ -396,7 +388,7 @@ export const initialData: PortfolioData = {
     {
       slug: "multi-omics-gat-design",
       name: "Multi-Omics Graph Attention Network: Design Proposal (MSc Coursework)",
-      description: "Design proposal for a graph attention network that integrates mRNA expression, DNA methylation and copy-number data for cancer classification. It is a written design with an architecture diagram; it has not been implemented or trained.",
+      description: "Design proposal for a graph attention network that integrates mRNA expression, DNA methylation and copy-number data to rank possible cancer drug targets. It is a written design with an architecture diagram; it has not been implemented or trained.",
       featured: false,
       technologies: ["Graph Attention Networks (design)", "Multi-omics", "Attention", "ANOVA feature selection", "draw.io"],
       features: [
